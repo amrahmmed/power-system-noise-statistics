@@ -4,7 +4,7 @@
 - Portable research workflow and setup documentation.
 - Installable Python API for synthetic waveform experiments, selected-order harmonic fitting and Gaussian-noise residual tests.
 - CSV command-line workflow, numerical tests and cross-platform CI.
-- Confirm ownership and choose a suitable software license before a public release.
+- MIT licensing for the new package; confirm rights separately for original research artifacts.
 
 ## Next milestones
 - Document API examples and validate additional frequencies and window lengths.
