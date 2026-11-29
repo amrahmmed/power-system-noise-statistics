@@ -8,9 +8,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -25,3 +30,39 @@ jobs:
       - run: python -m pytest -q
       - run: powernoise --help
       - run: python -m pip check
+      - run: python examples/synthetic_transient.py
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: development-distributions
+          path: dist/
+          retention-days: 7
+  reproduce-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[research]"
+      - run: python power_systems_probability_research_competition_verification.py
+      - run: python scripts/check_research_outputs.py
+      - run: python examples/detection_benchmark.py > detector_benchmark.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-research-results
+          path: |
+            power_probability_python_outputs/
+            detector_benchmark.csv
+          retention-days: 14
