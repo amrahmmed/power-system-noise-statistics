@@ -1,10 +1,19 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "power-system-noise-statistics"
 version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-SCOPE.md"]
+keywords = ["power systems", "signal processing", "power quality", "Monte Carlo"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
 description = "Reproducible stochastic power-system waveform analysis and transient detection"
 readme = "README.md"
 requires-python = ">=3.10"
