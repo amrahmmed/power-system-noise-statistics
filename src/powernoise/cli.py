@@ -38,6 +38,13 @@ def main(argv=None):
             if data.dtype.names is None or "value" not in data.dtype.names:
                 raise ValueError("CSV must have a header with a value column")
             x = np.atleast_1d(data["value"])
+            if not np.isfinite(args.fs) or args.fs <= 0:
+                raise ValueError("fs must be finite and positive")
+            if "time_s" in data.dtype.names:
+                times = np.atleast_1d(data["time_s"])
+                if not np.isfinite(times).all() or not np.allclose(
+                        np.diff(times), 1 / args.fs, rtol=1e-4, atol=0):
+                    raise ValueError("time_s must be uniformly spaced at the declared fs")
             fit = fit_harmonics(x, args.fs, args.f0, args.orders)
             result = {"samples": len(x), "rms": rms(x), "amplitudes": fit["amplitudes"],
                       "thd_fraction": fit["thd_fraction"]}
