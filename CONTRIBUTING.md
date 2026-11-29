@@ -1,6 +1,6 @@
 # Contributing
 
-This project welcomes reproducibility reports and numerical-method feedback. Reuse and redistribution are subject to the repository's licensing status; please confirm permission before submitting third-party code or data.
+This project welcomes reproducibility reports and numerical-method feedback. New package contributions are intended for distribution under MIT; see [licensing scope](LICENSE-SCOPE.md). Submit only materials you have permission to contribute. Original research artifacts have separate, unconfirmed reuse rights.
 
 1. Open an issue describing a reproducible problem or a concrete feature.
 2. Describe your operating system, Python/MATLAB version, inputs, and expected versus actual results.
