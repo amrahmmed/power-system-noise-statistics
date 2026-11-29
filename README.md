@@ -17,7 +17,43 @@ Power-system measurements are affected by harmonics, switching transients, stoch
 - Residual-energy transient detection using central and noncentral chi-square distributions.
 - Monte Carlo verification with 95% confidence intervals and a nominal 5% false-alarm target.
 
-## Quick start: Python
+## Reusable Python package (development version)
+
+The new `powernoise` package provides a lightweight API and CLI without running the full research simulation on import. The original Python and MATLAB research scripts remain available for reproducing the paper. The package is a development preview, not yet a published PyPI release.
+
+From a local clone (use the development branch while this pull request is open):
+
+```bash
+python -m pip install -e ".[test]"
+python -m pytest -q
+powernoise simulate --output demo.csv --f0 60 --fs 12000 --seed 7
+powernoise analyze demo.csv --fs 12000 --f0 60 --sigma 0.070710678
+python examples/synthetic_transient.py
+```
+
+`simulate` generates synthetic data with the fundamental, fifth and seventh harmonics, and Gaussian noise. `analyze` accepts a uniformly sampled numeric CSV containing a `value` column and prints JSON with RMS, fitted peak harmonic amplitudes, selected-order THD and (optionally) a residual-energy test. Supply the actual sampling frequency; the CSV time column is not used to infer timing. THD is a fraction, not a percentage, and is not a complete standards-compliance measurement.
+
+### Python API
+
+```python
+from powernoise import synthesize, fit_harmonics, residual_detector, noise_sigma
+
+t, clean, x = synthesize(fs=12000, f0=60, duration=1, snr_db=20,
+                         harmonics={5: (0.05, 0.4), 7: (0.03, -0.8)}, seed=7)
+fit = fit_harmonics(x, fs=12000, f0=60)
+print(fit['amplitudes'], fit['thd_fraction'])
+print(residual_detector(x, fs=12000, f0=60, sigma=noise_sigma(20)))
+```
+
+The detector assumes independent Gaussian measurement noise of known standard deviation, a known nominal frequency, and a correctly specified harmonic model. A rejection indicates unexplained residual energy, not a diagnosis of a specific disturbance. See [numerical assumptions](docs/numerical-methods.md) for interpretation.
+
+### Verification and maintenance
+
+- The test suite checks harmonic recovery at 50/60 Hz, deterministic seeds, noise power, stationary AR(1), transient onset, Monte Carlo calibration, Rice-model probability, invalid inputs and the CSV workflow.
+- [GitHub Actions](https://github.com/amrahmmed/power-system-noise-statistics/actions) is configured to test Python 3.10 and 3.12 across Linux, Windows and macOS. Check actual run status before claiming successful validation.
+- See [CONTRIBUTING](CONTRIBUTING.md), [ROADMAP](ROADMAP.md) and [CHANGELOG](CHANGELOG.md).
+
+## Quick start: Python (original research script)
 
 Use Python 3.10 or newer. Clone the repository, then install the scientific computing dependencies:
 
@@ -102,10 +138,7 @@ The simulations use fixed random seeds and synthetic waveforms. They are researc
 
 ## Development roadmap
 
-- Extract reusable, configurable Python functions from the research script.
-- Add automated numerical regression tests and continuous integration.
-- Support user-supplied waveform data and configurable sampling rates.
-- Improve examples, API documentation, and independent validation.
+The development preview introduces a reusable API, CSV workflow and test suite. Remaining milestones and proposed improvements are tracked in [ROADMAP.md](ROADMAP.md).
 
 ## Feedback and contributions
 
