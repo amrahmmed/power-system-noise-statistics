@@ -6,7 +6,7 @@
 - Frequencies are in Hz, times in seconds, and harmonic phases in radians.
 - The synthetic waveform's amplitude is a peak amplitude, not RMS.
 - The SNR reference is the fundamental sinusoidal power A²/2, not the total distorted signal power.
-- CSV records must contain uniformly spaced finite samples; the CLI does not validate timing from a timestamp column.
+- CSV records must contain uniformly spaced finite samples; the CLI validates spacing against the declared sampling rate when a `time_s` column is present; otherwise uniform sampling is the user's responsibility.
 
 ## Models
 
