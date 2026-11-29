@@ -6,3 +6,6 @@
 - Separate new stationary AR(1) generator from original finite-record research implementation.
 - Add numerical tests, example and contribution guidance.
 - Preserve original research artifacts and numerical settings.
+- Add a reproducible, batched detector benchmark with Wilson confidence intervals.
+- Validate optional CSV timestamps against the declared sampling rate.
+- Add issue templates, PR checklist and build/reproduction checks.
