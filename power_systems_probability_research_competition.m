@@ -13,7 +13,7 @@ clear; close all; clc;
 rng(20260414, 'twister');
 
 %% Output folder
-outDir = fullfile(pwd, 'power_probability_outputs');
+outDir = fullfile(fileparts(mfilename('fullpath')), 'power_probability_outputs');
 if ~exist(outDir, 'dir')
     mkdir(outDir);
 end
