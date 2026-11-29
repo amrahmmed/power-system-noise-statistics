@@ -21,9 +21,11 @@ Power-system measurements are affected by harmonics, switching transients, stoch
 
 The new `powernoise` package provides a lightweight API and CLI without running the full research simulation on import. The original Python and MATLAB research scripts remain available for reproducing the paper. The package is a development preview, not yet a published PyPI release.
 
-From a local clone (use the development branch while this pull request is open):
+To try this development preview from a clean clone while the pull request is open:
 
 ```bash
+git clone -b fix/readme-portable-outputs https://github.com/amrahmmed/power-system-noise-statistics.git
+cd power-system-noise-statistics
 python -m pip install -e ".[test]"
 python -m pytest -q
 powernoise simulate --output demo.csv --f0 60 --fs 12000 --seed 7
@@ -46,7 +48,7 @@ print(fit['amplitudes'], fit['thd_fraction'])
 print(residual_detector(x, fs=12000, f0=60, sigma=noise_sigma(20)))
 ```
 
-The detector assumes independent Gaussian measurement noise of known standard deviation, a known nominal frequency, and a correctly specified harmonic model. A rejection indicates unexplained residual energy, not a diagnosis of a specific disturbance. See [numerical assumptions](docs/numerical-methods.md) for interpretation.
+The detector assumes independent Gaussian measurement noise of known standard deviation, a known nominal frequency, and a correctly specified harmonic model. A rejection indicates unexplained residual energy, not a diagnosis of a specific disturbance. See [numerical assumptions](docs/numerical-methods.md) for interpretation and the [API reference](docs/api.md) for function signatures.
 
 ### Verification and maintenance
 
@@ -149,6 +151,10 @@ Use [GitHub Issues](https://github.com/amrahmmed/power-system-noise-statistics/i
 ## How to cite
 
 For research or educational use, cite the original [research report](power_systems_probability_research_competition_final.pdf) and the exact repository commit or tagged version used. Cite the report's listed authors, not an assumed sole author.
+
+## Release and security
+
+See the [release readiness checklist](docs/release-checklist.md) and [responsible use and security guidance](SECURITY.md). The package has not been published to PyPI.
 
 ## License
 
