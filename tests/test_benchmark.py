@@ -4,13 +4,22 @@ from powernoise.benchmark import detection_benchmark, wilson_interval
 
 def test_wilson_boundaries():
     lo, hi = wilson_interval(0, 100)
-    assert lo == pytest.approx(0)
+    assert lo == 0.0
     assert 0 < hi < .05
     lo, hi = wilson_interval(100, 100)
     assert .95 < lo < 1
-    assert hi == pytest.approx(1)
+    assert hi == 1.0
     with pytest.raises(ValueError):
         wilson_interval(101, 100)
+
+
+@pytest.mark.parametrize("n", [1, 100, 2000, 5000])
+def test_wilson_exact_boundary_and_contains_observed(n):
+    for successes in {0, n//2, n}:
+        lo, hi = wilson_interval(successes, n)
+        assert 0 <= lo <= successes/n <= hi <= 1
+    assert wilson_interval(0, n)[0] == 0.0
+    assert wilson_interval(n, n)[1] == 1.0
 
 
 @pytest.mark.parametrize("f0", [50, 60])
