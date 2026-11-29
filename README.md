@@ -21,11 +21,12 @@ Power-system measurements are affected by harmonics, switching transients, stoch
 
 The new `powernoise` package provides a lightweight API and CLI without running the full research simulation on import. The original Python and MATLAB research scripts remain available for reproducing the paper. The package is a development preview, not yet a published PyPI release.
 
-To try this development preview from a clean clone while the pull request is open:
+To install the software from a clean clone (the development branch is available in pull request #1 until merged):
 
 ```bash
-git clone -b fix/readme-portable-outputs https://github.com/amrahmmed/power-system-noise-statistics.git
+git clone https://github.com/amrahmmed/power-system-noise-statistics.git
 cd power-system-noise-statistics
+# Before PR #1 is merged: git switch fix/readme-portable-outputs
 python -m pip install -e ".[test]"
 python -m pytest -q
 powernoise simulate --output demo.csv --f0 60 --fs 12000 --seed 7
@@ -150,7 +151,7 @@ Use [GitHub Issues](https://github.com/amrahmmed/power-system-noise-statistics/i
 
 ## How to cite
 
-For research or educational use, cite the original [research report](power_systems_probability_research_competition_final.pdf) and the exact repository commit or tagged version used. Cite the report's listed authors, not an assumed sole author.
+For software citation, use [CITATION.cff](CITATION.cff) and record the exact commit or tagged version used. Cite the original [research report](power_systems_probability_research_competition_final.pdf) separately using its listed authors.
 
 ## Release and security
 
@@ -158,4 +159,4 @@ See the [release readiness checklist](docs/release-checklist.md) and [responsibl
 
 ## License
 
-A formal open-source license has not yet been added. Check with the repository owner regarding reuse and redistribution permissions.
+The new PowerNoise software package is available under the [MIT License](LICENSE). The original research scripts, report, archived assets, and research notes are excluded pending confirmation of rights. See [licensing scope](LICENSE-SCOPE.md) for details. Third-party dependencies retain their own licenses.
