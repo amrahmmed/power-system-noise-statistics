@@ -17,6 +17,11 @@ def wilson_interval(successes, trials, z=1.959963984540054):
     d = 1 + z*z/trials
     center = (p + z*z/(2*trials))/d
     half = z*math.sqrt(p*(1-p)/trials + z*z/(4*trials*trials))/d
+    # Exact binomial boundary cases avoid cancellation/rounding at p=0 or 1.
+    if successes == 0:
+        return 0.0, z*z/(trials+z*z)
+    if successes == trials:
+        return trials/(trials+z*z), 1.0
     return max(0.0, center-half), min(1.0, center+half)
 
 
