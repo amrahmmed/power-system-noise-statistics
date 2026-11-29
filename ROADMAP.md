@@ -8,7 +8,7 @@
 
 ## Next milestones
 - Document API examples and validate additional frequencies and window lengths.
-- Add configurable Monte Carlo benchmark reports and compare MATLAB/Python results.
+- Extend the new detector benchmark to cover amplitude risk and stochastic variation; compare original MATLAB/Python results.
 - Evaluate detector calibration for colored noise, frequency drift and unmodeled harmonics.
 - Invite independent engineering researchers to reproduce benchmarks with lawful data.
 - Review real user feedback before expanding scope.
