@@ -1,0 +1,9 @@
+include README.md LICENSE LICENSE-SCOPE.md
+include pyproject.toml
+recursive-include src *.py
+recursive-include tests *.py
+exclude Assets.zip
+exclude power_systems_probability_research_competition_final.pdf
+exclude power_systems_probability_research_competition_verification.py
+exclude power_systems_probability_research_competition.m
+exclude research_day_competition_notes.txt

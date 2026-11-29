@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the PowerNoise software, please cite the repository revision or release you used. Cite the original research report separately using its listed authors."
+title: "PowerNoise: Power System Noise Statistics"
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Amr
+repository-code: "https://github.com/amrahmmed/power-system-noise-statistics"
+license: MIT
+abstract: "A Python toolkit for synthetic electrical waveform modeling, harmonic fitting, Gaussian residual-energy testing and reproducible Monte Carlo detection benchmarks. Citation metadata applies to the software package, not the original research report."
+keywords:
+  - power systems
+  - power quality
+  - signal processing
+  - Monte Carlo simulation
+  - uncertainty quantification

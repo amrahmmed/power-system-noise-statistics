@@ -20,7 +20,7 @@ plt.rcParams.update({
     'lines.linewidth': 1.0,
 })
 
-OUT = Path('/mnt/data/power_probability_python_outputs')
+OUT = Path(__file__).resolve().parent / 'power_probability_python_outputs'
 OUT.mkdir(parents=True, exist_ok=True)
 
 SEED = 20260414
