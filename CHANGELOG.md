@@ -9,3 +9,4 @@
 - Add a reproducible, batched detector benchmark with Wilson confidence intervals.
 - Validate optional CSV timestamps against the declared sampling rate.
 - Add issue templates, PR checklist and build/reproduction checks.
+- Add MIT licensing for the new package, explicitly excluding legacy research artifacts, software citation metadata and distribution manifest.
