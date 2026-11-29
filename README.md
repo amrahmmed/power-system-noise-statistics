@@ -29,9 +29,10 @@ python -m pytest -q
 powernoise simulate --output demo.csv --f0 60 --fs 12000 --seed 7
 powernoise analyze demo.csv --fs 12000 --f0 60 --sigma 0.070710678
 python examples/synthetic_transient.py
+python examples/detection_benchmark.py > detector_benchmark.csv
 ```
 
-`simulate` generates synthetic data with the fundamental, fifth and seventh harmonics, and Gaussian noise. `analyze` accepts a uniformly sampled numeric CSV containing a `value` column and prints JSON with RMS, fitted peak harmonic amplitudes, selected-order THD and (optionally) a residual-energy test. Supply the actual sampling frequency; the CSV time column is not used to infer timing. THD is a fraction, not a percentage, and is not a complete standards-compliance measurement.
+`simulate` generates synthetic data with the fundamental, fifth and seventh harmonics, and Gaussian noise. `analyze` accepts a uniformly sampled numeric CSV containing a `value` column and prints JSON with RMS, fitted peak harmonic amplitudes, selected-order THD and (optionally) a residual-energy test. Supply the actual sampling frequency; when a `time_s` column is present, its spacing is checked against that frequency. THD is a fraction, not a percentage, and is not a complete standards-compliance measurement.
 
 ### Python API
 
@@ -51,6 +52,7 @@ The detector assumes independent Gaussian measurement noise of known standard de
 
 - The test suite checks harmonic recovery at 50/60 Hz, deterministic seeds, noise power, stationary AR(1), transient onset, Monte Carlo calibration, Rice-model probability, invalid inputs and the CSV workflow.
 - [GitHub Actions](https://github.com/amrahmmed/power-system-noise-statistics/actions) is configured to test Python 3.10 and 3.12 across Linux, Windows and macOS. Check actual run status before claiming successful validation.
+- A reproducible Monte Carlo detector benchmark reports empirical and theoretical probabilities, false-alarm calibration and Wilson confidence intervals. See [validation guide](docs/validation.md).
 - See [CONTRIBUTING](CONTRIBUTING.md), [ROADMAP](ROADMAP.md) and [CHANGELOG](CHANGELOG.md).
 
 ## Quick start: Python (original research script)
@@ -64,7 +66,7 @@ python -m pip install numpy scipy pandas matplotlib
 python power_systems_probability_research_competition_verification.py
 ```
 
-An isolated virtual environment is recommended. The script writes its generated figures and tables to `power_probability_python_outputs/` beside the script. No MATLAB installation is needed for the Python workflow.
+An isolated virtual environment is recommended. Alternatively, from the package root, install the research dependencies with `python -m pip install ".[research]"`. The script writes its generated figures and tables to `power_probability_python_outputs/` beside the script. No MATLAB installation is needed for the Python workflow.
 
 ## Quick start: MATLAB
 
@@ -143,6 +145,10 @@ The development preview introduces a reusable API, CSV workflow and test suite. 
 ## Feedback and contributions
 
 Use [GitHub Issues](https://github.com/amrahmmed/power-system-noise-statistics/issues) to report reproducibility problems or suggest improvements. Include your Python or MATLAB version, operating system, and the steps needed to reproduce the problem.
+
+## How to cite
+
+For research or educational use, cite the original [research report](power_systems_probability_research_competition_final.pdf) and the exact repository commit or tagged version used. Cite the report's listed authors, not an assumed sole author.
 
 ## License
 
