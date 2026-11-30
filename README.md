@@ -71,6 +71,7 @@ Supply `sigma` as the marginal noise standard deviation in the sample units and 
 - The test suite checks harmonic recovery at 50/60 Hz, deterministic seeds, noise power, stationary AR(1), transient onset, Monte Carlo calibration, Rice-model probability, invalid inputs and the CSV workflow.
 - [GitHub Actions](https://github.com/amrahmmed/power-system-noise-statistics/actions) tests Python 3.10 and 3.12 across Linux, Windows and macOS. [The v0.1.0 tagged-source run](https://github.com/amrahmmed/power-system-noise-statistics/actions/runs/46312873050) passed eight jobs, including 24 automated tests per environment, build checks and Python research reproduction.
 - A reproducible Monte Carlo detector benchmark reports empirical and theoretical probabilities, false-alarm calibration and Wilson confidence intervals. See [validation guide](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/docs/validation.md).
+- Reproduce harmonic measurements on 15 public ADMIT voltage/current records and compare fitted peak values with DFT bins. [Measured-waveform example](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/docs/validation.md#reproduce-a-measured-waveform-analysis)
 - See [CONTRIBUTING](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/CONTRIBUTING.md), [ROADMAP](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/ROADMAP.md) and [CHANGELOG](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/CHANGELOG.md).
 
 ## Quick start: Python (original research script)

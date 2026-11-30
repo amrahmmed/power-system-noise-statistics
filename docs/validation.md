@@ -31,6 +31,21 @@ Run `python examples/noise_calibration.py` from a development checkout. This run
 
 The detector tests also compare the whitening implementation with a dense Gaussian covariance calculation for positive and negative correlation. This reference evaluates the weighted residual energy directly from the covariance matrix. A separate fixed-seed simulation draws noise using a Cholesky factor of that covariance and checks single-window calibration independently of the package's AR(1) generator.
 
+## Reproduce a measured-waveform analysis
+
+The public ADMIT measurement campaign provides five recordings from 2024. Each contains a synchronized voltage channel and two current channels, with 20,000 samples per channel at 500 kHz. Voltage is in kV and current is in A. The dominant DFT bin in all records is 50 Hz. The example uses 50 Hz as the fixed analysis reference. [Dataset and CC BY 4.0 license](https://doi.org/10.5281/zenodo.14723239)
+
+Download `data_set_ADMIT.mat` from the dataset page and run the example from the PowerNoise repository. It works with the released PowerNoise 0.1.0 API. HDF5 support is required only for this example because the data are in MATLAB v7.3 format.
+
+```bash
+python -m pip install power-system-noise-statistics==0.1.0 h5py
+python examples/admit_waveforms.py data_set_ADMIT.mat > admit_harmonics.csv
+```
+
+The script verifies the data file's pinned digest. It compares estimated peak amplitudes at orders 1, 3, 5 and 7 with separate DFT-bin calculations for all 15 channel records and reports RMS including DC. At 50 Hz the 0.04 s window represents two reference cycles, which makes the DFT a direct check of the fit. Measured selected-order THD ranges were 1.4723%–1.5583% for voltage, 11.7599%–12.0012% for current 1, and 5.1575%–5.2915% for current 2. The CSV reports THD as a fraction. On the first voltage record, RMS was 14.4251 kV and the 50 Hz peak was 20.3908 kV.
+
+The example verifies the sampled-data workflow and peak-amplitude convention. The detector's null calibration requires a separate noise baseline and disturbance study. The file stays outside the repository and package. Data credit goes to Giovanni D'Avanzo, Alessandro Mingotti and Mario Luiso, *ADMIT Measurement Campaign – Voltage and Current Waveforms Dataset with 500 kHz Sampling Frequency*. [Data record](https://zenodo.org/records/14723239) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ## Interpreting the original study
 
 The archived report describes the complete synthetic waveform and two narrower monitoring experiments. The amplitude-risk trials use a fundamental and white Gaussian noise. The detector trials use a fundamental, specified harmonics and white Gaussian noise, with or without one modeled transient. The reported detection probabilities apply to that narrower model.
