@@ -1,27 +1,22 @@
 # PowerNoise — Power System Noise Statistics
 
-[![PyPI version](https://img.shields.io/pypi/v/power-system-noise-statistics)](https://pypi.org/project/power-system-noise-statistics/) [![Python tests](https://github.com/amrahmmed/power-system-noise-statistics/actions/workflows/ci.yml/badge.svg)](https://github.com/amrahmmed/power-system-noise-statistics/actions/workflows/ci.yml) [MIT license](LICENSE-SCOPE.md) · [Release v0.1.0](https://github.com/amrahmmed/power-system-noise-statistics/releases/tag/v0.1.0)
+[![PyPI version](https://img.shields.io/pypi/v/power-system-noise-statistics)](https://pypi.org/project/power-system-noise-statistics/) [![Python tests](https://github.com/amrahmmed/power-system-noise-statistics/actions/workflows/ci.yml/badge.svg)](https://github.com/amrahmmed/power-system-noise-statistics/actions/workflows/ci.yml) [MIT license](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/LICENSE-SCOPE.md) · [Release v0.1.0](https://github.com/amrahmmed/power-system-noise-statistics/releases/tag/v0.1.0)
 
-Reproducible Python and MATLAB simulations for stochastic electrical power-system waveforms, measurement uncertainty, and probabilistic transient detection.
+PowerNoise is a scientific Python toolkit for synthetic electrical waveforms, selected-order harmonic measurements, and calibrated Gaussian residual-energy tests. The original research experiment also ships in this repository as separate Python and MATLAB scripts.
 
 ## Overview
 
 Power-system measurements are affected by harmonics, switching transients, stochastic load and renewable generation variations, and sensor noise. This research project combines analytical probability models with Monte Carlo simulation to quantify measurement accuracy and detection reliability.
 
-### Capabilities
+### Package capabilities
 
-- Synthetic 50 Hz waveforms with fifth and seventh harmonics.
-- Decaying 600 Hz transient and Gaussian measurement noise.
-- AR(1) models for slow load and renewable variations.
-- RMS, variance, mean-square error (MSE), and one-cycle correlation.
-- Welch power spectral density (PSD).
-- Rice-distribution amplitude estimation error probability.
-- Residual-energy transient detection using central and noncentral chi-square distributions.
-- Monte Carlo verification with 95% confidence intervals and a nominal 5% false-alarm target.
+- Configurable 50 Hz and 60 Hz synthetic waveforms with harmonics, Gaussian noise, and optional damped transients.
+- RMS, MSE, selected-order THD, and harmonic amplitudes for uniformly sampled signals.
+- A stationary Gaussian AR(1) noise generator, Rice-model amplitude risk, and chi-square residual-energy tests with Monte Carlo validation.
 
 ## Install PowerNoise
 
-The new `powernoise` package provides a lightweight API and CLI without running the full research simulation on import. The original Python and MATLAB research scripts remain available for reproducing the paper. Version 0.1.0 is published on [PyPI](https://pypi.org/project/power-system-noise-statistics/0.1.0/) through GitHub Trusted Publishing. It is early-stage research software.
+Version 0.1.0 is published on [PyPI](https://pypi.org/project/power-system-noise-statistics/0.1.0/) through GitHub Trusted Publishing. It is early-stage research software.
 
 Install from PyPI in a virtual environment:
 
@@ -58,14 +53,25 @@ print(fit['amplitudes'], fit['thd_fraction'])
 print(residual_detector(x, fs=12000, f0=60, sigma=noise_sigma(20)))
 ```
 
-The detector assumes independent Gaussian measurement noise of known standard deviation, a known nominal frequency, and a correctly specified harmonic model. A rejection indicates unexplained residual energy, not a diagnosis of a specific disturbance. See [numerical assumptions](docs/numerical-methods.md) for interpretation and the [API reference](docs/api.md) for function signatures.
+The default detector assumes independent Gaussian measurement noise of known standard deviation, a known frequency, and a correctly specified harmonic model. A rejection indicates unexplained residual energy. See the [numerical assumptions](https://github.com/amrahmmed/power-system-noise-statistics/blob/v0.1.0/docs/numerical-methods.md) and [API reference](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/docs/api.md).
+
+### Development version
+
+The development version supports fitting a constant sensor offset and testing residual energy against known stationary Gaussian AR(1) noise. Install from the repository to use these options.
+
+```bash
+powernoise analyze measurements.csv --fs 12000 --f0 60 --fit-dc --sigma 0.10 --rho 0.85
+python examples/noise_calibration.py
+```
+
+Supply `sigma` as the marginal noise standard deviation in the sample units and `rho` as the lag-one correlation. Use known values or characterize the noise on separate baseline data and verify the resulting calibration. See the [validation guide](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/docs/validation.md) for assumptions and reproducible comparisons.
 
 ### Verification and maintenance
 
 - The test suite checks harmonic recovery at 50/60 Hz, deterministic seeds, noise power, stationary AR(1), transient onset, Monte Carlo calibration, Rice-model probability, invalid inputs and the CSV workflow.
-- [GitHub Actions](https://github.com/amrahmmed/power-system-noise-statistics/actions) is configured to test Python 3.10 and 3.12 across Linux, Windows and macOS. [The v0.1.0 validation run](https://github.com/amrahmmed/power-system-noise-statistics/actions/runs/46312692054) passed all eight jobs, including 24 automated tests per test environment, build checks and Python research reproduction.
-- A reproducible Monte Carlo detector benchmark reports empirical and theoretical probabilities, false-alarm calibration and Wilson confidence intervals. See [validation guide](docs/validation.md).
-- See [CONTRIBUTING](CONTRIBUTING.md), [ROADMAP](ROADMAP.md) and [CHANGELOG](CHANGELOG.md).
+- [GitHub Actions](https://github.com/amrahmmed/power-system-noise-statistics/actions) tests Python 3.10 and 3.12 across Linux, Windows and macOS. [The v0.1.0 tagged-source run](https://github.com/amrahmmed/power-system-noise-statistics/actions/runs/46312873050) passed eight jobs, including 24 automated tests per environment, build checks and Python research reproduction.
+- A reproducible Monte Carlo detector benchmark reports empirical and theoretical probabilities, false-alarm calibration and Wilson confidence intervals. See [validation guide](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/docs/validation.md).
+- See [CONTRIBUTING](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/CONTRIBUTING.md), [ROADMAP](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/ROADMAP.md) and [CHANGELOG](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/CHANGELOG.md).
 
 ## Quick start: Python (original research script)
 
@@ -140,11 +146,11 @@ Both workflows generate six figures covering the waveform, noise histogram, PSD,
 
 ## Repository contents
 
-- [Python verification script](power_systems_probability_research_competition_verification.py)
-- [MATLAB simulation](power_systems_probability_research_competition.m)
-- [Research report](power_systems_probability_research_competition_final.pdf)
-- [Research notes](research_day_competition_notes.txt)
-- [Archived research assets](Assets.zip)
+- [Python verification script](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/power_systems_probability_research_competition_verification.py)
+- [MATLAB simulation](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/power_systems_probability_research_competition.m)
+- [Research report](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/power_systems_probability_research_competition_final.pdf)
+- [Research notes](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/research_day_competition_notes.txt)
+- [Archived research assets](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/Assets.zip)
 
 ## Reproducibility and limitations
 
@@ -152,7 +158,7 @@ The simulations use fixed random seeds and synthetic waveforms. They are researc
 
 ## Development roadmap
 
-Version 0.1.0 introduces a reusable API, CSV workflow and test suite. Remaining milestones and proposed improvements are tracked in [ROADMAP.md](ROADMAP.md).
+Version 0.1.0 introduces a reusable API, CSV workflow and test suite. Remaining milestones and proposed improvements are tracked in [ROADMAP.md](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/ROADMAP.md).
 
 ## Feedback and contributions
 
@@ -160,12 +166,12 @@ Use [GitHub Issues](https://github.com/amrahmmed/power-system-noise-statistics/i
 
 ## How to cite
 
-For software citation, use [CITATION.cff](CITATION.cff) and record the exact commit or tagged version used. Cite the original [research report](power_systems_probability_research_competition_final.pdf) separately using its listed authors.
+For software citation, use [CITATION.cff](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/CITATION.cff) and record the exact commit or tagged version used. Cite the original [research report](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/power_systems_probability_research_competition_final.pdf) separately using its listed authors.
 
 ## Release and security
 
-See the [release readiness checklist](docs/release-checklist.md) and [responsible use and security guidance](SECURITY.md). The first release is available on [GitHub](https://github.com/amrahmmed/power-system-noise-statistics/releases/tag/v0.1.0) and [PyPI](https://pypi.org/project/power-system-noise-statistics/0.1.0/). See the [successful publishing run](https://github.com/amrahmmed/power-system-noise-statistics/actions/runs/46313868533).
+See the [release readiness checklist](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/docs/release-checklist.md) and [responsible use and security guidance](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/SECURITY.md). The first release is available on [GitHub](https://github.com/amrahmmed/power-system-noise-statistics/releases/tag/v0.1.0) and [PyPI](https://pypi.org/project/power-system-noise-statistics/0.1.0/). See the [successful publishing run](https://github.com/amrahmmed/power-system-noise-statistics/actions/runs/46313868533).
 
 ## License
 
-The new PowerNoise software package is available under the [MIT License](LICENSE). The original research scripts, report, archived assets, and research notes are excluded pending confirmation of rights. See [licensing scope](LICENSE-SCOPE.md) for details. Third-party dependencies retain their own licenses.
+The new PowerNoise software package is available under the [MIT License](LICENSE). The original research scripts, report, archived assets, and research notes are excluded pending confirmation of rights. See [licensing scope](https://github.com/amrahmmed/power-system-noise-statistics/blob/main/LICENSE-SCOPE.md) for details. Third-party dependencies retain their own licenses.

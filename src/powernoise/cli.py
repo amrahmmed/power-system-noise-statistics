@@ -21,7 +21,10 @@ def main(argv=None):
     analysis.add_argument("--fs", type=float, required=True)
     analysis.add_argument("--f0", type=float, default=50)
     analysis.add_argument("--orders", type=int, nargs="+", default=[1, 5, 7])
-    analysis.add_argument("--sigma", type=float, help="known AWGN standard deviation")
+    analysis.add_argument("--fit-dc", action="store_true", help="fit a constant offset")
+    analysis.add_argument("--sigma", type=float, help="known marginal noise standard deviation")
+    analysis.add_argument("--rho", type=float,
+                          help="known stationary Gaussian AR(1) coefficient (requires --sigma)")
     analysis.add_argument("--alpha", type=float, default=0.05)
     args = p.parse_args(argv)
     try:
@@ -34,6 +37,8 @@ def main(argv=None):
                        header="time_s,clean,value", comments="")
             print(json.dumps({"samples": len(x), "mse": mse(x, clean), "output": str(args.output)}))
         else:
+            if args.rho is not None and args.sigma is None:
+                raise ValueError("--rho requires --sigma")
             data = np.genfromtxt(args.input, delimiter=",", names=True, dtype=float, encoding="utf-8")
             if data.dtype.names is None or "value" not in data.dtype.names:
                 raise ValueError("CSV must have a header with a value column")
@@ -45,12 +50,16 @@ def main(argv=None):
                 if not np.isfinite(times).all() or not np.allclose(
                         np.diff(times), 1 / args.fs, rtol=1e-4, atol=0):
                     raise ValueError("time_s must be uniformly spaced at the declared fs")
-            fit = fit_harmonics(x, args.fs, args.f0, args.orders)
+            fit = fit_harmonics(x, args.fs, args.f0, args.orders, fit_dc=args.fit_dc)
             result = {"samples": len(x), "rms": rms(x), "amplitudes": fit["amplitudes"],
                       "thd_fraction": fit["thd_fraction"]}
+            if args.fit_dc:
+                result["dc_offset"] = fit["dc_offset"]
             if args.sigma is not None:
-                result["residual_test"] = residual_detector(x, args.fs, args.sigma,
-                                                            args.f0, args.orders, args.alpha)
+                result["residual_test"] = residual_detector(
+                    x, args.fs, args.sigma, args.f0, args.orders, args.alpha,
+                    fit_dc=args.fit_dc, rho=0.0 if args.rho is None else args.rho,
+                )
             print(json.dumps(result, allow_nan=False))
     except (ValueError, OSError) as exc:
         p.error(str(exc))

@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+
+- Add opt-in constant-offset fitting and Gaussian residual tests calibrated for a known stationary AR(1) noise model.
+- Stabilize Rice amplitude-error tails and scale energies before squaring to preserve representable results.
+- Verify the detector against a dense Gaussian covariance reference and add a reproducible model-mismatch example.
+
+## 0.1.0 – 2026-11-29
+
 - Document Python and MATLAB research workflows and fix output paths.
 - Add a reusable Python API and CSV command-line tools.
 - Separate new stationary AR(1) generator from original finite-record research implementation.
