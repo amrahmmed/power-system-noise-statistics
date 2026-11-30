@@ -5,6 +5,7 @@
 - Add opt-in constant-offset fitting and Gaussian residual tests calibrated for a known stationary AR(1) noise model.
 - Stabilize Rice amplitude-error tails and scale energies before squaring to preserve representable results.
 - Verify the detector against a dense Gaussian covariance reference and add a reproducible model-mismatch example.
+- Add an example cross-checking harmonic amplitudes on the public ADMIT measurement dataset against DFT-bin amplitudes.
 
 ## 0.1.0 – 2026-11-29
 
